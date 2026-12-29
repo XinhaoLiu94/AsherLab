@@ -1,0 +1,183 @@
+/* Shared window chrome. macOS supplies the traffic lights and sidebar material. */
+:root{
+ --ink:#212123;--gray:#686970;--line:#dedee3;--green:#006adc;--mint:#e6f1ff;
+ --blue:#007aff;--round:16px;--gap:18px;--side:clamp(185px,18vw,260px);
+ --paper:#fff;--panel:#f6f6f8;--button:#f0f0f3;--active:#dbeaff;--highlight:#0064cd;--shadow:0 1px 3px #00000017
+}
+body{background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body.mac{background:transparent}
+button{font-size:14px;border-radius:9px;font-weight:500;gap:6px}
+button:active{transform:none;filter:brightness(.92)}
+button:hover,.previewTop button:hover{background:#80808818;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #007aff80}
+header{height:62px;background:var(--paper);padding:0 18px 0 0;gap:12px;position:relative;border:0;-webkit-app-region:drag}
+header button,nav{-webkit-app-region:no-drag}
+.brand{width:var(--side);height:100%;gap:12px;font-size:16px;font-weight:650;letter-spacing:0;color:var(--ink);padding-left:14px}
+.mac .brand{padding-left:84px;gap:5px;font-size:15px;min-width:218px}
+.mac{--side:clamp(218px,18vw,260px)}
+#toggle{color:var(--gray);padding:6px}
+header nav{height:36px;background:var(--button);padding:3px;border-radius:11px;gap:2px;margin:auto}
+nav button,nav button.active{color:var(--ink);height:100%;border-radius:8px;font-size:14px;font-weight:500;padding:0 clamp(10px,1.4vw,23px)}
+nav button svg{width:17px}
+nav button.active{background:var(--paper);box-shadow:0 1px 4px #0002;font-weight:600}
+nav button.active:after{display:none}
+nav button.active svg{color:var(--green)}
+.actions{gap:9px}
+#connect,.actions button{font-size:14px;color:var(--ink);padding:8px 11px}
+#connect{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+#connect.connected{color:#13855c}
+#settings svg{width:21px;height:21px}
+#settings{padding:0}
+main{padding:0;gap:0;max-width:none}
+aside.card,.brand{background:#f0f2f6;border:0;border-radius:0;box-shadow:none;border-right:1px solid #85858d38}
+header:has(#toggle:not([disabled])){background:linear-gradient(90deg,transparent var(--side),var(--paper) var(--side))}
+.mac aside.card,.mac .brand{background:#e9eff693}
+aside.card{width:var(--side);padding:20px 12px 12px}
+.collapsed aside,.noSide aside{display:none}
+.collapsed header,.noSide header,.collapsed .brand,.noSide .brand{background:var(--paper);border-color:transparent}
+aside h3{font-size:13px;letter-spacing:.01em;color:var(--gray);margin-bottom:10px;padding-left:10px;font-weight:600}
+#lessons{gap:4px}
+#lessons button{border-radius:11px;height:clamp(44px,6.4vh,59px);font-size:15px;font-weight:500;gap:11px;padding:0 11px;border:none}
+#lessons button.active{background:#007aff21;color:var(--highlight);font-weight:650}
+#lessons button svg{width:31px;height:31px}
+.sideFoot{border-top:1px solid #88889130;padding-top:9px}
+.sideFoot button,#guide,#board{background:transparent;color:var(--ink);font-size:14px;margin-top:0;padding:10px;gap:10px}
+#guide:hover,#board:hover{background:#85858d18}
+#guide img{width:25px}
+#board>svg{width:25px;color:var(--green)}
+.work{padding:clamp(16px,2.1vh,30px) clamp(20px,2.35vw,40px) 22px;background:var(--paper)}
+h1{font-size:clamp(25px,2.1vw,33px);font-weight:700;letter-spacing:0}
+h3{font-size:17px}
+#subtitle{font-size:14px;margin-top:4px}
+.top{gap:10px}
+.top button,.primary,.outline{min-height:37px;font-size:15px;border-radius:11px;padding:10px 16px;gap:7px;font-weight:550}
+button.outline{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow)}
+button.outline:hover{background:var(--panel)}
+button.primary{background:var(--blue);box-shadow:inset 0 0 0 1px #00000007;color:white}
+button.primary:hover{background:#0071eb;color:white}
+button.danger{background:#ea483f;box-shadow:none}
+#run{padding-inline:20px}
+.card:not(aside){background:var(--paper);box-shadow:0 1px 3px #23284405}
+.graph{background:radial-gradient(#c0ddef 1.15px,transparent 1.22px) 0 0/20px 20px,linear-gradient(145deg,#f1f9ff,#e3f5ff 62%,#e8f9f6);border-color:#d7e7ed}
+.previewTop span,.previewTop button,#lampState{color:#405b6f;background:#ffffffdc;border-color:#dce8f0}
+.previewTop button{width:34px;height:34px}
+.previewTop button:hover{background:white}
+.previewTop span{font-weight:500}
+#bubble{color:#203743}
+.tune{padding:clamp(16px,1.8vw,28px)}
+.muted{color:var(--green);font-size:14px}
+.field label{font-size:15px;font-weight:500}
+.field output{font-weight:600;background:var(--panel);color:var(--ink);font-size:14px;border-radius:7px;padding:4px 11px}
+input[type=range]{height:6px;background:linear-gradient(to right,var(--blue) var(--v),#85859236 var(--v))}
+input[type=range]::-webkit-slider-thumb{height:21px;width:21px;box-shadow:0 1px 4px #0003,0 0 0 .6px #0001;border:none}
+.presets{background:var(--button);gap:2px;padding:3px;border-radius:10px}
+.presets button{background:transparent;box-shadow:none;border:0;border-radius:7px;color:var(--ink);font-weight:500;padding-block:7px}
+.presets button:hover{background:#88888815}
+.presets button.active{background:var(--paper);box-shadow:var(--shadow)}
+#pin{border-top-color:var(--line)}
+#pin:hover{background:transparent}
+.console{height:clamp(152px,22vh,224px)}
+.console .row{border-color:var(--line);gap:6px;height:50px}
+.console [data-tab]{font-size:14px;padding:0 10px}
+.console [data-tab].active:after{background:var(--blue);height:2px}
+#tipName{color:var(--green)}
+#tip{font-size:15px;color:var(--ink)}
+#tips{padding:clamp(13px,2.3vh,28px)}
+#build,#monitor,.soft{background:var(--mint);color:var(--green)}
+pre,select,input[type=number],input[type=text],#lines{background:var(--panel);color:var(--ink);border-color:var(--line)}
+#source,dialog{background:var(--paper);color:var(--ink)}
+#lines{color:var(--gray)}
+dialog{border-radius:18px;font-size:14px;box-shadow:0 16px 60px #0003,0 0 0 1px #0001}
+dialog::backdrop{background:#13151a3b;backdrop-filter:none}
+#message{color:#c5541c}
+h2{font-size:19px}
+@media(max-width:1090px){
+ :root{--side:175px;--gap:14px}
+ header{gap:6px;padding-right:10px}
+ header nav button,.actions button,#connect{font-size:13px;padding-inline:8px}
+ .brand{font-size:15px;gap:4px;padding-left:10px}
+ .mac .brand{padding-left:80px;min-width:199px}.mac .brand span{font-size:13px}.mac{--side:199px}
+ .actions{gap:3px}
+ aside.card{padding-inline:9px}
+ #lessons button{gap:7px;font-size:14px;padding-inline:8px}
+ .work{padding:13px 16px 16px}
+ .top button,#run{padding-inline:12px;font-size:14px}
+ .console .row{padding-inline:10px;gap:4px}
+ .console [data-tab]{font-size:13px;padding-inline:7px}
+ .tune{padding-inline:14px}
+}
+@media(max-width:1000px){
+ .mac .brand{width:var(--side);font-size:13px}
+ .mac .brand span{font-size:12px}
+ nav button{font-size:13px;padding-inline:7px}
+}
+@media(max-height:730px){
+ header{height:58px}
+ .work{--gap:13px;padding-block:10px 15px}
+ .console{height:140px}
+ .console .row{height:45px}
+ #tips{padding:12px 16px}
+ .tune{padding-block:13px}
+ .field output{padding:2px 9px}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f0f0f3;--gray:#b0b1ba;--line:#45454a;--paper:#242427;--panel:#303034;--button:#38383d;--blue:#087af1;--green:#62afff;--mint:#193756;--highlight:#8cc5ff}
+ aside.card,.brand{background:#1e2024}
+ .mac aside.card,.mac .brand{background:#1d1e2499}
+ nav button.active,.presets button.active{background:#595960}
+ .graph{background:radial-gradient(#3e515f 1.2px,transparent 1.3px) 0 0/20px 20px,#1e303a;border-color:#414f59}
+ .previewTop span,.previewTop button,#lampState{background:#233d50;color:white;border-color:#475564}
+ .previewTop button:hover{background:#34546a}
+ #message{color:#ffaf7d}
+ #puzzle{color-scheme:light}
+}
+.CodeMirror{width:100%;height:100%;font:15px/1.65 Menlo,Consolas,monospace;user-select:text;cursor:text}
+.cm-s-sprout{color:var(--ink);background:var(--paper)}
+.cm-s-sprout .CodeMirror-gutters{border-color:var(--line);background:var(--panel)}
+.cm-s-sprout .CodeMirror-linenumber{color:var(--gray);padding-inline:13px 10px}
+.cm-s-sprout .CodeMirror-lines{padding:12px 0 45px}
+.cm-s-sprout pre.CodeMirror-line,.cm-s-sprout pre.CodeMirror-line-like{padding-inline:15px;background:transparent}
+.cm-s-sprout .CodeMirror-cursor{border-color:var(--ink)}
+.cm-s-sprout .CodeMirror-selected{background:#368ef344}
+.cm-s-sprout .cm-string{color:#bb3334}
+.cm-s-sprout .cm-keyword,.cm-s-sprout .cm-type{color:#a02692;font-weight:550}
+.cm-s-sprout .cm-meta{color:#795719}
+.cm-s-sprout .cm-number{color:#1a47c7}
+.cm-s-sprout .cm-def{color:#066f89}
+.cm-s-sprout .cm-comment{color:#338561}
+@media(prefers-color-scheme:dark){
+ .cm-s-sprout .cm-string{color:#ffa08e}
+ .cm-s-sprout .cm-keyword,.cm-s-sprout .cm-type{color:#ff80c9}
+ .cm-s-sprout .cm-meta{color:#e0c385}
+ .cm-s-sprout .cm-number{color:#a0baff}
+ .cm-s-sprout .cm-def{color:#67d8f5}
+ .cm-s-sprout .cm-comment{color:#84c29e}
+}
+.language{display:flex;background:var(--button);padding:3px;gap:2px;border-radius:9px}
+.actions .language button{font-size:13px;padding:5px 8px;border-radius:7px;color:var(--gray);min-width:34px}
+.language button[aria-pressed=true]{background:var(--paper);box-shadow:var(--shadow);color:var(--green);font-weight:600}
+html[lang=en] #lessons button{font-size:14px}
+html[lang=en] #subtitle{max-width:46em}
+html[lang=en] #content label>span{min-width:86px}
+html[lang=en] .console [data-tab]{padding-inline:8px}
+@media(max-width:1230px){
+ .actions{gap:4px}header nav button{padding-inline:11px}
+ .actions button,#connect{padding-inline:8px}
+}
+@media(max-width:1140px){
+ #works svg,.console [data-tab] svg{display:none}
+ header nav button,header .actions button{font-size:13px;padding-inline:7px}
+}
+@media(max-width:1040px){
+ header nav button svg{display:none}
+ header nav button{padding-inline:8px}
+ .actions .language button{padding:5px;font-size:12px}
+ .actions{gap:1px}
+ html[lang=en] #lessons button{font-size:13px;gap:6px}
+ html[lang=en] .console .row{gap:2px;padding-inline:6px}
+ html[lang=en] .console [data-tab],html[lang=en] #monitor,html[lang=en] #build{font-size:12px;padding-inline:5px}
+ html[lang=en] #build svg,html[lang=en] .toolbar svg{display:none}
+ html[lang=en] .top button{padding-inline:10px;font-size:14px}
+}
+@media(max-width:960px){header nav button,.actions button,#connect{font-size:12px;padding-inline:6px}header{gap:3px}}
+@media(prefers-reduced-transparency:reduce){.mac aside.card,.mac .brand{background:var(--panel)}}

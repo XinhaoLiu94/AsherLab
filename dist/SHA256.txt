@@ -1,0 +1,2 @@
+7613c4fa0f298a439aa661cea9ec986b7c11e7f3eaced289fc68fceec0a84f3a  Asher-Intel-Mac.zip
+be9b1eb604d47d0cf54f37c5dc54f3eb2cf08153b6e31c9c625cb2498b413840  Asher-1.1.0-Intel.dmg

@@ -1,0 +1,12 @@
+.dev/
+dist/*
+!dist/Asher实验室-用户使用手册.pdf
+!dist/Asher实验室-用户使用手册.html
+!dist/preview-*.png
+!dist/SHA256.txt
+__pycache__/
+*.py[cod]
+.env
+.env.*
+node_modules/
+.DS_Store

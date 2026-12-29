@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>Asher实验室</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mac.css">
+</head>
+<body>
+<header>
+  <div class="brand"><button id="toggle" title="显示或隐藏侧边栏" aria-label="显示或隐藏侧边栏"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M4.5 8h2M4.5 11h2M4.5 14h2"/></svg></button><span>Asher实验室</span></div>
+  <nav aria-label="选择模式">
+    <button data-mode="lab" data-i="flask">趣味实验</button>
+    <button data-mode="blocks" data-i="blocks">积木编程</button>
+    <button data-mode="code" data-i="code">C 语言</button>
+  </nav>
+  <div class="actions">
+    <button id="works" data-i="folder">我的作品</button>
+    <button id="connect"><span class="dot"></span><span id="device">连接开发板</span></button>
+    <div class="language" role="group" aria-label="中文 / English"><button lang="zh-CN" data-language="zh">中文</button><button lang="en" data-language="en">EN</button></div>
+    <button class="small" id="settings" data-i="settings" title="家长设置" aria-label="家长设置"></button>
+  </div>
+</header>
+<main>
+  <aside class="card" id="side">
+    <h3>实验清单</h3>
+    <div id="lessons"></div>
+    <div class="sideFoot">
+      <button id="guide"><img src="mark.svg" alt="">新手指南<span data-i="right"></span></button>
+      <button id="board" data-i="chip"><span>ESP32</span><span data-i="tune"></span></button>
+    </div>
+  </aside>
+  <section class="work">
+    <div class="top">
+      <div class="title"><h1 id="title"></h1><p id="subtitle"></p></div>
+      <button class="outline" id="save" data-i="save">保存作品</button>
+      <button class="primary" id="run" data-i="play">运行到板子</button>
+    </div>
+    <div id="lab" class="mode">
+      <div class="preview graph">
+        <div id="drawing"></div>
+        <div class="previewTop"><span data-i="eye">效果预览</span><button class="small" id="pause" title="暂停预览" data-i="pause"></button></div>
+        <div id="bubble"></div>
+        <div id="lampState"></div>
+      </div>
+      <section class="card tune">
+        <div class="row"><h3 data-i="tune">调一调</h3><button id="reset" data-i="reset" class="muted">重置</button></div>
+        <div id="fields"></div>
+        <button id="pin"></button>
+      </section>
+    </div>
+    <div id="blocks" class="mode card" hidden>
+      <div class="toolbar">
+        <button id="fromLab" class="soft" data-i="flask">从实验载入</button>
+        <button id="empty" data-i="plus">新建</button>
+        <button id="tryBlocks" data-i="play">预览积木</button>
+        <span id="blockResult"></span>
+      </div>
+      <div id="puzzle"></div>
+    </div>
+    <div id="code" class="mode card" hidden>
+      <div class="toolbar">
+        <b data-i="code">main.c</b>
+        <button id="getLab" data-i="flask">取实验代码</button>
+        <button id="getBlocks" data-i="blocks">取积木代码</button>
+        <label><input type="checkbox" id="strip"> 引入彩灯组件</label>
+        <button id="blankCode" data-i="plus">新建</button>
+      </div>
+      <div class="editor"><textarea spellcheck="false" autocomplete="off" autocapitalize="off" id="source" aria-label="C 语言编辑器" wrap="off" maxlength="100000"></textarea></div>
+    </div>
+    <div id="external" class="mode card" hidden>
+      <h2 data-i="folder">本地 ESP-IDF 工程</h2><p id="externalPath"></p>
+      <p>将直接在这个目录编译，可在原编辑器里修改源文件。切换顶部模式返回Asher作品。</p>
+    </div>
+    <div class="card console">
+      <div class="row">
+        <button data-tab="tips" data-i="chat">Asher消息</button>
+        <button data-tab="log" data-i="terminal">运行记录</button>
+        <button data-tab="serial" data-i="usb">串口助手</button>
+        <div class="spacer"></div>
+        <button id="monitor" hidden>打开串口</button>
+        <button id="build" data-i="check">只编译</button>
+        <button class="small" id="clear" data-i="trash" title="清空"></button>
+        <button class="small" id="expand" data-i="expand" title="展开或收起"></button>
+      </div>
+      <div id="tips"><img src="mark.svg" alt=""><div><b id="tipName">Asher</b><div id="tip" role="status"></div></div></div>
+      <pre id="log" hidden></pre><pre id="serial" hidden></pre>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button class="small" id="close" title="关闭" data-i="close"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="projects.js"></script><script src="art.js"></script><script src="scene.js"></script>
+<script src="vendor/blockly/blockly_compressed.js"></script>
+<script src="vendor/blockly/msg/en.js"></script>
+<script src="locale.js"></script>
+<script src="vendor/blockly/msg/zh-hans.js"></script>
+<script src="vendor/codemirror/lib/codemirror.js"></script>
+<script src="vendor/codemirror/mode/clike/clike.js"></script>
+<script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+<script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+<script src="blocks.js"></script><script src="app.js"></script>
+</body></html>

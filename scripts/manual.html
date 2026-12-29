@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asher实验室 · 用户使用手册</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f6;color:#213341;font:11.4pt/1.72 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;margin:18px auto;max-width:210mm;width:100%;min-height:296.8mm;background:white;padding:13mm 16mm 19mm;break-after:page}
+.page:last-child{break-after:auto}
+@media print{.page{margin:0;height:296.8mm}}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#65778a;font-size:9.7pt}
+header{padding-bottom:3.5mm;border-bottom:1px solid #dce6ea;margin-bottom:6.5mm}
+header strong{display:flex;align-items:center;gap:8px;color:#173c44;letter-spacing:1.5px}
+header img{width:27px}
+footer{position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:1px solid #dce6ea;padding-top:3mm}
+footer b{color:#1163ba}
+.tiny{color:#086cc6;font-size:10.5pt;font-weight:bold;letter-spacing:1px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:31pt;line-height:1.28;margin:3mm 0 2mm;font-weight:800}
+h2{font-size:23pt;line-height:1.35;margin:1mm 0 2mm}
+h3{font-size:13.3pt;margin:5mm 0 1.4mm;color:#163843}
+p{margin-bottom:2.1mm}
+.sub{font-size:12pt;color:#516578;margin-bottom:5mm}
+img.screen{display:block;width:100%;border:1px solid #dfe8ed;border-radius:12px;box-shadow:0 3px 10px #112b4320}
+figure{margin:4mm 0}
+figcaption{color:#627589;font-size:9.4pt;text-align:center;margin-top:2mm}
+.flex{display:flex;align-items:center;gap:7mm;margin:4.5mm 0}
+.flex>*{flex:1;min-width:0}
+.flex>.portrait{flex:0 0 35%}
+.flex h3:first-child{margin-top:0}
+.tip,.warn,.code{border-radius:11px;padding:3.6mm 5mm;margin:4.8mm 0;background:#ecf7ff;color:#144b73;overflow-wrap:anywhere}
+.warn{background:#fff4de;color:#885116}
+.tip strong,.warn strong{display:block;margin-bottom:2px}
+.code{background:#1b3244;color:#e2fff2;font:11.2pt/1.7 Menlo,Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap}
+code,kbd{font:10.5pt/1.5 Menlo,Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere}
+kbd{background:#eef2f7;border:1px solid #dde3e8;border-radius:5px;padding:2px 6px;white-space:nowrap}
+a{color:#0865b5;text-decoration:none}
+.steps{list-style:none;counter-reset:item;margin:3mm 0;padding:0}
+.steps li{counter-increment:item;padding-left:10mm;position:relative;margin:0 0 3mm}
+.steps li:before{content:counter(item);position:absolute;left:0;top:1px;font:bold 10.5pt/6.7mm Arial;text-align:center;color:white;background:#0972d7;border-radius:50%;width:6.7mm}
+table{border-collapse:collapse;width:100%;font-size:10.9pt}
+td,th{text-align:left;vertical-align:top;padding:2.6mm 3mm;border-bottom:1px solid #dee7ee}
+th{font-size:10pt;color:#465f75;background:#f1f6fa}
+td:first-child{font-weight:600;width:26%}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:3mm 7mm;margin:3mm 0 5mm}
+.toc a{display:flex;justify-content:space-between;border-bottom:1px solid #dce5ee;padding-bottom:2mm}
+.toc b{font:600 11pt/1.7 Arial;color:#1670c4}
+.small{font-size:10pt;line-height:1.6;color:#607486}
+#p6 img.screen{height:51mm;object-fit:cover;object-position:top}
+#p1 .toc{gap:2mm 7mm}
+#p6 h3{margin-top:3mm}
+#p6 .warn,#p6 .code{margin:3.6mm 0}
+#p6 td,#p8 td{padding-block:2.15mm}
+#p3 .steps li{margin-bottom:2.5mm}
+#p1 .tip,#p3 .warn,#p6 .warn{padding-block:3mm}
+@media screen and (max-width:680px){.page{padding:20px 18px 62px;min-height:0}.flex{display:block}.flex img{max-width:380px;margin:16px auto}.toc{grid-template-columns:1fr}footer{left:18px;right:18px}h1{font-size:25pt}h2{font-size:20pt}table{font-size:10pt}td{padding:7px}}
+</style></head><body>
+<section class="page" id="p1">
+<div class="tiny">INTEL MAC　/　经典 ESP32　/　1.1.0</div>
+<h1>Asher实验室 · 用户使用手册</h1>
+<p class="sub">右上角点「EN」切换英语，点「中文」切回。应用会记住你的选择。</p>
+<figure><img class="screen" alt="趣味实验主界面，左侧选实验，右侧调时间，顶部切换模式" src="pic:home"></figure>
+<h3>今天想做什么？</h3>
+<div class="toc">
+<a href="#p2">家长第一次设置 <b>02</b></a><a href="#p3">让板子说出第一句话 <b>03</b></a>
+<a href="#p4">试试五个实验 <b>04</b></a><a href="#p5">拼一个闪灯程序 <b>05</b></a>
+<a href="#p6">读懂和修改 C 代码 <b>06</b></a><a href="#p7">保存、找回和导出作品 <b>07</b></a>
+<a href="#p8">排查问题和查看快捷键 <b>08</b></a>
+</div>
+<div class="tip"><strong>还没接开发板也能玩</strong>打开「趣味实验」，选「闪闪小灯」，点「慢一点」或「快一点」。看到灯泡改变节奏，就完成了第一个屏幕实验。想让真板运行，请和家长一起读第 2、3 页。</div>
+</section>
+<section class="page" id="p2">
+<div class="tiny">家长准备　/　首次设置</div>
+<h2>先让 Mac 找到开发板</h2>
+<p class="sub">准备 Intel Mac、经典 ESP32 和一根能传数据的 USB 线。Mac 应用要求 macOS 12 或更新版本，工具链需与当前系统兼容。</p>
+<h3>安装和打开</h3>
+<p>双击 DMG 镜像，把「Asher实验室」拖到右侧的「应用程序」。复制完成后推出镜像，从「应用程序」打开。若拿到的是 ZIP，请先在 Mac 上解压，再拖入「应用程序」。</p>
+<p>这份构建没有 Apple 开发者签名和公证。若系统阻止打开，先核实来源和文件完整性，再按 <a href="https://support.apple.com/zh-cn/102445">Apple 关于安全打开 App 的说明</a>处理。请勿关闭系统保护。</p>
+<h3>检查 ESP-IDF</h3>
+<ol class="steps">
+<li>点右上角齿轮进入「家长设置」，从列表选已安装的 ESP-IDF，点「检查环境」。看到版本号和「已就绪」即可继续。</li>
+<li>列表为空时，点「选 SDK 目录…」，选含 <code>export.sh</code> 和 <code>tools/idf.py</code> 的根目录。使用安装管理器时，也可以选「选 EIM 配置…」并找到 <code>eim_idf.json</code>。未安装时请参考 <a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/installation.html">乐鑫安装说明</a>。</li>
+</ol>
+<div class="flex"><div><img class="screen" src="pic:settings" alt="开发板设置示例"></div>
+<div><h3>核对这四项</h3><p>芯片选 ESP32，串口速度选 115200。普通灯的引脚和亮灭电平请按板子说明填写。图中的 GPIO 2 是初始值。</p><p>点「完成」保存设置。</p></div></div>
+<h3>选择 USB 串口</h3>
+<p>关闭 VS Code 的串口监视器，插入板子，点「连接开发板」。选择插入后新出现的 <code>/dev/cu.*</code> 设备，点「识别芯片」。这会重启板子。也可在型号确定后点「使用所选端口」。</p>
+<div class="tip"><strong>这台 Mac 的实测配置</strong>ESP-IDF 6.1.1，Python 3.13.12，芯片 ESP32-D0WD-V3。测试串口为 <code>/dev/cu.usbserial-1430</code>。换 USB 插口后，端口名可能会变。</div>
+</section>
+<section class="page" id="p3">
+<div class="tiny">第一次上板　/　你好，世界</div>
+<h2>让板子每秒说一句话</h2>
+<p class="sub">只需要 USB 线。即使开发板上没有可控制的小灯，也能完成这个实验。</p>
+<figure><img class="screen" src="pic:say" alt="选择你好，世界，在我想说输入框写下Asher，出发！"><figcaption>右侧输入文字，画面中的气泡会跟着变。气泡是预览，板子发回的话在「串口助手」里。</figcaption></figure>
+<ol class="steps">
+<li>选「趣味实验」→「你好，世界」。在「我想说」里输入「Asher，出发！」，把「间隔时间」调成 1.0 秒。</li>
+<li>点下方「只编译」。第一次编译可能要等几分钟，可以在「运行记录」查看进度。这一步不会改动板子。</li>
+<li>点「运行到板子」。核对弹窗里的芯片和串口，确认后点「写入开发板」。写入期间别拔线，也别点停止。</li>
+<li>写入后会打开「串口助手」。同一句话每秒出现一次，说明程序已在板子上运行。</li>
+</ol>
+<div class="warn"><strong>写入会覆盖板子上的原程序</strong>请家长先备份重要程序。「保存作品」无法备份板子上的原固件。</div>
+</section>
+<section class="page" id="p4">
+<div class="tiny">趣味实验　/　观察与调整</div>
+<h2>让小灯亮得久一点</h2>
+<p class="sub">先猜一猜，把亮灯时间调成灭灯时间的四倍，会看到怎样的节奏？</p>
+<div class="flex">
+<div class="portrait"><img class="screen" src="pic:tune" alt="亮灯 1.2 秒，灭灯 0.3 秒"></div>
+<div><ol class="steps">
+<li>选「闪闪小灯」。把亮灯时间调到 <b>1.2 秒</b>，灭灯时间调到 <b>0.3 秒</b>。</li>
+<li>观察一次完整的闪烁。小灯亮 1.2 秒，再灭 0.3 秒，一轮共 1.5 秒。</li>
+<li>交换两个时间。总时长相同，亮灯的感觉有什么变化？</li>
+<li>想重新开始就点「重置」。想让真板也改变节奏，请重新点「运行到板子」。</li>
+</ol></div></div>
+<h3>五个实验都可以从屏幕开始</h3>
+<table><tr><th>实验</th><th>试试这样改</th><th>真板上看哪里</th></tr>
+<tr><td>闪闪小灯</td><td>改变亮灯和灭灯时间</td><td>可控小灯和串口消息</td></tr>
+<tr><td>你好，世界</td><td>换一句问候，改变间隔</td><td>串口助手里的文字</td></tr>
+<tr><td>电子骰子</td><td>最大点数设为 2，猜正反面</td><td>串口里的随机点数</td></tr>
+<tr><td>发射倒计时</td><td>从 10 开始，每步等 1 秒</td><td>串口里的倒数和「发射！」</td></tr>
+<tr><td>彩虹小灯</td><td>选一种颜色和亮度</td><td>需要 WS2812 彩灯</td></tr></table>
+<div class="tip"><strong>屏幕上的插图只演示效果</strong>请根据板子资料核对可控灯、GPIO 和电平。只有电源指示灯的板子无法控制那颗灯。彩灯实验需在设置中选择 WS2812 和正确的数据脚，首次编译通常要联网获取组件。</div>
+</section>
+<section class="page" id="p5">
+<div class="tiny">积木编程　/　顺序与循环</div>
+<h2>像搭积木一样写程序</h2>
+<p class="sub">把上一页的闪灯实验变成四条指令，再试试改变其中一个数字。</p>
+<figure><img class="screen" src="pic:blocks" alt="启动积木下方依次是点亮、等待 1200 毫秒、熄灭、等待 300 毫秒"><figcaption>从上往下读，绿色积木决定这组指令做几次。1000 毫秒等于 1 秒。</figcaption></figure>
+<ol class="steps">
+<li>在「趣味实验」里选好小灯，点顶部「积木编程」。首次进入会带入当前实验。已有积木时先保存，再点「从实验载入」。</li>
+<li>想自己搭一遍，可以点「新建」。从左边把橙色「把小灯」拖到绿色启动积木下面，对准凹口松手。</li>
+<li>接上一块蓝色「等待」，点数字填入 <b>1200</b>。再接一块小灯，选「熄灭」，最后接一块等待，填 <b>300</b>。</li>
+<li>把启动积木设为「一直重复」，点「预览积木」。看上方消息在亮和灭之间变化，再点「停止预览」。</li>
+</ol>
+<h3>加一道小挑战</h3>
+<p>把启动积木换成「只做一次」。拖入「重复 3 次」，把四条指令放进它的凹槽。现在小灯会闪三次，然后停下。也可以在最后加一块「说」，让板子告诉你「完成啦！」。</p>
+<div class="tip"><strong>有积木还没接好？</strong>把画布上单独放着的积木接到启动积木下方，或拖回左侧删除。预览用于检查顺序与等待，最终时间以真板运行为准。</div>
+</section>
+<section class="page" id="p6">
+<div class="tiny">C 语言　/　从积木走到代码</div>
+<h2>读懂第一段 C 程序</h2>
+<p class="sub">点顶部「C 语言」，就能查看实验或积木生成的代码。手改后的 C 草稿会独立保留。</p>
+<figure><img class="screen" src="pic:code" alt="C 语言编辑器及新建的问候程序"><figcaption>点「新建」可得到上图中的短程序。新建会替换当前 C 草稿，请先保存需要的内容。</figcaption></figure>
+<h3>让问候换个名字</h3>
+<p>找到 <code>puts</code>，只改双引号中间的文字。保留括号、英文引号和结尾的英文分号。</p>
+<pre class="code">puts("你好，我叫Asher！");</pre>
+<p>点「只编译」。如果顺利通过，再运行到板子。这个短程序只打印一次，打开串口后按一下板上的 EN 或 RESET 可以再看一遍。想重复输出，可以从「你好，世界」取代码。</p>
+<h3>怎样让 C 代码跟上刚才的修改？</h3>
+<table><tr><th>想做什么</th><th>点击哪里</th></tr>
+<tr><td>看实验代码</td><td>先选好实验和参数，再到 C 语言点「取实验代码」。</td></tr>
+<tr><td>看积木代码</td><td>先把积木接好，再到 C 语言点「取积木代码」。</td></tr>
+<tr><td>自己写彩灯代码</td><td>用到 led_strip 时，勾选「引入彩灯组件」。</td></tr></table>
+<div class="warn"><strong>取代码会替换当前 C 草稿</strong>请先保存。手写 C 无法转回积木，更换灯脚后要同步修改代码里的引脚编号。</div>
+</section>
+<section class="page" id="p7">
+<div class="tiny">作品管理　/　保存与导出</div>
+<h2>把今天的作品留到明天</h2>
+<p class="sub">在当前模式点「保存作品」，给每次尝试起个容易记住的名字。</p>
+<div class="flex"><div><img class="screen" src="pic:save" alt="保存作品窗口"></div><div><h3>存一份能继续编辑的作品</h3><p>输入「我的第一句问候」，点「保存」。再改一个数字，另存为「我的第一句问候 2」。这样就能比较两个版本。</p></div></div>
+<div class="flex"><div><h3>打开上次的版本</h3><p>点「我的作品」，选作品名，再点「打开」。这会恢复存档时的芯片和灯脚设置，并替换相应模式的草稿。更换板子后请重新核对。</p></div><div><img class="screen" src="pic:works" alt="我的作品列表及打开本地工程按钮"></div></div>
+<h3>把作品交给另一台电脑</h3>
+<ol class="steps">
+<li>点「保存作品」→「导出 ESP-IDF 工程…」，选择存放位置。应用会新建一个以 <code>sprout-</code> 开头的文件夹。</li>
+<li>把整个文件夹复制到另一台装有 ESP-IDF 的电脑。主代码在 <code>main/main.c</code>，请保留工程根目录中的 <code>CMakeLists.txt</code>。</li>
+<li>点「我的作品」→「打开本地 ESP-IDF 工程…」，选择该根目录。确认工程可信，再编译或写入。外部源文件用原编辑器修改。</li>
+</ol>
+<div class="tip"><strong>什么时候用哪种保存？</strong>在这台 Mac 继续搭积木，用「保存」。交给别人编译，用「导出 ESP-IDF 工程」。导出的 C 工程不含可编辑的积木布局。编译已有工程会运行它的脚本，并可能更新配置、依赖和构建目录。</div>
+</section>
+<section class="page" id="p8">
+<div class="tiny">参考　/　故障排查</div>
+<h2>遇到问题，从这里找</h2>
+<p class="sub">先看「Asher消息」，再打开「运行记录」。点右侧展开按钮，向上找第一条具体错误。</p>
+<table><tr><th>看到的情况</th><th>先做这几步</th></tr>
+<tr><td>没有发现串口</td><td>换一根确认能传数据的 USB 线，重新插拔，再点连接窗口的刷新按钮。检查转接器和开发板的 USB 串口驱动。</td></tr>
+<tr><td>串口打不开</td><td>关闭 VS Code 或其他软件的串口监视器。若Asher正在监听，先点「关闭串口」，再识别芯片。</td></tr>
+<tr><td>一直连接不上</td><td>检查端口和板子型号。若板子有 BOOT 键，可以按住 BOOT 再点「识别芯片」，连上后松开。识别会重启板子。</td></tr>
+<tr><td>找不到 Python</td><td>用 1.0.2 或更新版重新检查环境，确认所选 ESP-IDF 已装对应的 Python 虚拟环境和工具链。不要改系统 Python。</td></tr>
+<tr><td>编译没通过</td><td>看运行记录中的错误行号，检查英文引号、分号和括号。彩灯实验要确认硬件类型及组件下载是否成功。</td></tr>
+<tr><td>串口没字或乱码</td><td>打开串口助手，确认端口。内置实验默认 115200。写入结束后可按 EN 或 RESET 重新启动，观察输出。</td></tr>
+<tr><td>有消息，灯不闪</td><td>确认板上有可控灯。请家长核对引脚、亮灯电平和灯的种类，重新编译写入。电源灯常亮属于正常现象。</td></tr></table>
+<h3>常用 Mac 快捷键</h3>
+<table><tr><td><kbd>⌘ 1 / 2 / 3</kbd></td><td>切换趣味实验、积木编程、C 语言</td></tr>
+<tr><td><kbd>⌘ S</kbd>　<kbd>⌘ O</kbd></td><td>保存作品、打开本地 ESP-IDF 工程</td></tr>
+<tr><td><kbd>⌘ ,</kbd>　<kbd>⌘ K</kbd></td><td>家长设置、连接开发板</td></tr>
+<tr><td><kbd>⌘ B</kbd>　<kbd>⌘ R</kbd></td><td>只编译、运行或停止。正在写入时请等它完成。</td></tr></table>
+<p class="small" style="margin-top:5mm">切换语言会保留手写代码、作品名和串口原文。英文模式下点「中文」可随时切回。<a href="#p1">返回目录 ↑</a></p>
+</section>
+</body></html>

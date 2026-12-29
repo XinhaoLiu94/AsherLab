@@ -1,0 +1,108 @@
+'use strict';
+const {chromium}=require('playwright-core');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-gpu','--disable-background-networking']});
+ try{
+  const page=await browser.newPage({viewport:{width:1240,height:790},colorScheme:'light'});
+  page.setDefaultTimeout(3500);
+  const errors=[];
+  page.on('console',m=>{if(m.type()!=='debug')console.log('browser',m.type(),m.text().slice(0,320))});
+  page.on('pageerror',e=>{console.error(e);errors.push(e.message)});
+  await page.goto(pathToFileURL(path.resolve('src/ui/index.html')).href);
+  const click=sel=>page.locator(sel).click();
+  const switchTo=id=>click('[data-mode="'+id+'"]');
+  const shot=async name=>{await page.waitForTimeout(180);await page.screenshot({path:'.dev/'+name+'.png'})};
+  await click('#pause');
+  await shot('lab');
+  const lang=key=>click('[data-language="'+key+'"]');
+  await lang('en');
+  await shot('english');
+  assert.equal(await page.textContent('#title'),'Blink');
+  assert.equal(await page.textContent('#run'),'Run on Board');
+  await page.setViewportSize({width:900,height:620});
+  await page.evaluate(()=>document.body.classList.add('mac'));
+  await click('[data-tab="serial"]');
+  await shot('english-small');
+  assert.equal(await page.evaluate(()=>['header','.console .row','.brand'].some(k=>{const el=document.querySelector(k);return el.scrollWidth>el.clientWidth+1})),false);
+  await page.evaluate(()=>document.body.classList.remove('mac'));
+  await page.setViewportSize({width:1240,height:790});
+  await click('#settings');
+  assert.equal(await page.textContent('#modalTitle'),'Parent Settings');
+  await click('#done');
+  await lang('zh');
+  for (const [width,height] of [[900,620],[1280,698],[1440,900]]){
+    await page.setViewportSize({width,height});
+    console.log(width,height,await page.evaluate(()=>['body','header','.tune','#side','.row','.work'].map(s=>{let e=document.querySelector(s);return [s,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]})));
+    if(width===900)await shot('small');
+  }
+  await page.setViewportSize({width:1240,height:790});
+  await click('[data-speed="1200"]');
+  await switchTo('blocks');
+  await shot('blocks');
+  await lang('en');
+  await shot('blocks-en');
+  assert.match(await page.textContent('#puzzle'),/Turn\sLED/);
+  await lang('zh');
+  const program=()=>page.evaluate(()=>Puzzle.program());
+  console.log(await program());
+  assert.equal((await program()).steps[1].ms,1200);
+  await click('#tryBlocks');
+  await page.waitForTimeout(250);
+  assert.match(await page.textContent('#blockResult'),/亮/);
+  await switchTo('code');
+  await shot('code');
+  assert.match(await page.inputValue('#source'),/TICKS\(1200\)/);
+  await click('.CodeMirror');await page.keyboard.press('Control+a');await page.keyboard.insertText('void app_main(void) { /* test */ }');
+  await lang('en');await lang('zh');
+  assert.match(await page.inputValue('#source'),/test/);
+  await switchTo('lab');
+  await click('[data-lesson="say"]');
+  await page.fill('#words','世界"\\你好！');
+  await switchTo('blocks');
+  await click('#fromLab');await click('#confirm');
+  assert.equal((await program()).steps[0].words,'世界"\\你好！');
+  await switchTo('code');assert.match(await page.inputValue('#source'),/test/);
+  await click('#getBlocks');await click('#confirm');
+  assert.match(await page.inputValue('#source'),/世界\\"/);
+  await switchTo('blocks');
+  await page.evaluate(()=>Puzzle.load({loop:true,steps:[{op:'repeat',n:2,body:[{op:'say',words:'Asher'},{op:'wait',ms:250}]}]}));
+  await click('#save');await page.fill('#workName','我的循环');await click('#yesSave');
+  await click('#empty');await click('#confirm');
+  assert.equal((await program()).steps.length,0);
+  // Exercise the actual SVG drag path, including connection snapping.
+  const drag=await page.evaluate(()=>{
+    const ws=Blockly.getMainWorkspace();
+    const block=ws.getFlyout().getWorkspace().getTopBlocks()[0];
+    const root=ws.getTopBlocks()[0];
+    const src=block.getSvgRoot().getBoundingClientRect(),dst=root.getSvgRoot().getBoundingClientRect();
+    return {x:src.left+12,y:src.top+20,X:dst.left+12,Y:dst.bottom+14};
+  });
+  await page.mouse.move(drag.x,drag.y);
+  await page.mouse.down();
+  await page.mouse.move(drag.X,drag.Y,{steps:25});await page.mouse.up();
+  await page.waitForTimeout(350);
+  assert.equal((await program()).steps[0].op,'light');
+  await click('#works');await click('[data-work="0"]');await click('#confirm');
+  assert.equal((await program()).steps[0].body[1].ms,250);
+  for(const id of ['color','timer','dice','say','blink']){
+    await switchTo('lab');
+    await click('[data-lesson="'+id+'"]');
+    await switchTo('blocks');await click('#fromLab');await click('#confirm');
+    assert.equal(await page.evaluate(()=>Sprout.generate(current('lab'))===Sprout.generate(current('blocks'))),true);
+  }
+  await switchTo('lab');
+  await click('#settings');await shot('settings');await click('#done');
+  await click('#run');await click('#close');
+  await page.emulateMedia({colorScheme:'dark'});
+  await shot('dark');
+  await lang('en');
+  await page.reload();
+  assert.equal(await page.title(),'Asher Lab');
+  await switchTo('blocks');assert.equal((await program()).steps[1].ms,1200);
+  assert.deepEqual(errors,[]);
+  console.log('UI checks passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
